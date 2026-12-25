@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="88" viewBox="0 0 300 88" role="img" aria-label="Website link"><title>Website link</title><style>@font-face{font-family:JetBrainsMono;src:url(data:font/woff2;base64,d09GMgABAAAAAARsAA8AAAAACGwAAAQVAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGiIbHhxaBmA/U1RBVF4AVBEICoUYhCkLFgABNgIkAygEIAWEPgcgG9wGyK4GbGM62I0PhytituO4XJwt+eTPXFuYy7AInv+fs+77SXvapAME4KdrRy2zUCsB9SrG44mO7HL2pYrorAoK8fA+dHCZlElRxW0VHniO5b9urfJ73rZoOqDzRdvegQxHMhp6hU8/t4foDw08JJe4I7m0SDVNGhoeEr4NsdBpE2v/f/0PoFr2/7932lj4wetiIp++cXRPNBY/bOxlnY4HmsiYWzQLNLNOo9tuhqg3RkjshAAHABDCRhQbvhBDsNlFZq3mbjR0wH+BAXG2SrL5/vXE9iomIAc3TeEYX0v+gkxZE1PLaHAAW9dyrMtKkeZ0PdiP9iICteGeANCU9JcVpAN+AAU7lymGNk4AbuIYG/rzR2N2CkTryNPvBqobfALhLA/dTAFvGoimTlfz2wL8lzlA3BCxfFlphAq4c6yyoXTZK1LPDFSGrADkBTq02saPC/CmKwc42Ci6PjPYBvsvFRbzmRsZ6KoV4BIh0x7PATAAeAM7uAv8AH/gzYmiuHz6JQFCOjVXWVKaUnKQUf3IR/8HHod/rkLOs7x+WDf6Ofi11nrf9uzELssJJWFETLpT8fc38s6Ak45Xbxy0h5W+0eBkRiBVoB45NTDgqGMWdVTraTozopVLSkzNEBdlMjHgotK390Q5OC/bfHwmEjaxa3WdpW5s8zXcLXKxB/+4o6VGpuQsEZliNxlBp/BnabNF9zv8hhu4Wx8iTx6sQT6lCa7KQWtMVdBISVBMa4OLS8KWT35QZ88TyhPj25RjkppKbGUMTYnq6/oyb8+Fwae9EefK7F3a2VDVNbUydi5fWVlvKaioKj/sD1QV5JXXlB72+muIJAKTrOzRssN+88h4VkVptZHyid6ciorqkuwvi56tmm2Pq4yp0L+7pKKmIsSCnr07r/Mb/v1FGM6YfS/SLdgbrkhOzCmMjvosRdqNrZ3axpH20di2sYbT6dS/EFkfCO5cpki/sf20vnm8d5L1srWppupEuNvtdd/hd91XfDiMyIM2FBLaGRHRGRrSgazLAqzsOTXQAPQANQpJkksEqHFYt3hVHbsVv2rk2meAZ5dxJ9n+efp/Oo7IkvK3gJUCIHg12IUDonx1AHGVRlPZw0pHwB7Q3bN731QAHxAAhn2Iu4LoFrtpFDDtIkTCduAqPgoQwZ6D4uoeaIrtB12yWbAI1CyxShQpJeDgq9chQnDDwfin3BmgE+Fg6qiLNbW3MfcI21hZY53AWDW0qY0jxjnCESGmE7bC2ZuiPcBojA3CkV+mVJkyZCzX+zmNP3+BsoijqVXl8MJK+Qfm1hFIEvqJLr9M6QEJ191g4wquTNrRiWsLmy91VOCwixwEGmOoePMGLNKklqVJM2cz6ODMxE0jwkHigGoTzzWFaFzZ/k8aCA==) format("woff2");font-style:normal;font-weight:400;unicode-range:U+57,U+62,U+65,U+69,U+73,U+74}
+
+  text{font-family:JetBrainsMono,monospace}
+  .pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:linear;animation-delay:var(--d,0s);animation-fill-mode:both}
+  .pop{transform-box:fill-box;transform-origin:center;animation-name:pop}
+  .flip{transform-box:fill-box;transform-origin:center;animation-name:flip}
+  .drop{animation-name:drop}
+  .reveal{animation-name:reveal}
+  .trace{stroke-dasharray:1;stroke-dashoffset:0;animation-name:trace}
+  .sweep{animation-name:sweep;opacity:0}
+  .fillbar{animation-name:reveal}
+  .streak{animation-name:streak;transform-box:fill-box;transform-origin:center}
+  @keyframes pop{0%{opacity:0;transform:scale(0)}4%{opacity:1;transform:scale(1.15)}6%,88%{opacity:1;transform:scale(1)}93%,100%{opacity:0;transform:scale(0)}}
+  @keyframes flip{0%{opacity:0;transform:scaleY(0)}6%,88%{opacity:1;transform:scaleY(1)}93%,100%{opacity:0;transform:scaleY(0)}}
+  @keyframes drop{0%{opacity:0;transform:translateY(-60px)}5%{opacity:1;transform:translateY(3px)}7%,88%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(0)}}
+  @keyframes reveal{0%{opacity:0}5%,88%{opacity:1}93%,100%{opacity:0}}
+  @keyframes trace{0%{stroke-dashoffset:1}20%,88%{stroke-dashoffset:0}93%,100%{stroke-dashoffset:1}}
+  @keyframes sweep{0%,18%{opacity:0}22%{opacity:.65}32%,100%{opacity:0}}
+  @keyframes streak{0%{opacity:0;transform:scale(0)}3%{opacity:1;transform:scale(1.5)}6%,70%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(1)}}
+  @media(prefers-reduced-motion:reduce){.content,.pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.sweep{opacity:0!important}}
+.pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation-duration:10s}</style><rect x="1" y="1" width="298" height="86" rx="18" fill="#FFFFFF" stroke="#E5E5E5" stroke-width="2"/><g class="content"><rect x="28" y="16" width="60" height="56" rx="12" fill="#F5F5F5" class="flip" style="--d:0.16s" /><g transform="translate(40 26) scale(1.5)"><g fill="none" stroke="#D6B300" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18"/></g></g><text x="123" y="53" font-size="26" font-weight="700" fill="#0A0A0A" text-anchor="start" class="reveal" style="--d:0.71s">Website</text></g></svg>

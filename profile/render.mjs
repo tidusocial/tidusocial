@@ -52,10 +52,22 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const fmt = value => Number(value ?? 0).toLocaleString('en-US');
 const nfmt = value => String(Math.round(value * 100) / 100);
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+function brandColor(theme, position) {
+  const stops = theme === 'dark' ? config.brand.goldLight : config.brand.gold;
+  const t = clamp(position, 0, 1) * (stops.length - 1);
+  const index = Math.min(Math.floor(t), stops.length - 2), mix = t - index;
+  const channels = hex => hex.slice(1).match(/../g).map(v => parseInt(v, 16));
+  const a = channels(stops[index]), b = channels(stops[index + 1]);
+  // Darken the site's gold on white to keep the pixel lettering legible.
+  const shade = theme === 'light' ? .60 : 1;
+  return '#' + a.map((v, i) => Math.round((v + (b[i] - v) * mix) * shade).toString(16).padStart(2, '0')).join('');
+}
 const iconFallback = {
   email: '<path d="M3 5h18v14H3z M3 6l9 7 9-7"/>',
+  website: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c-5 5-5 13 0 18 M12 3c5 5 5 13 0 18"/>',
   linkedin: '<path d="M4 9v11 M4 4v2 M9 20V9h4v2c1-3 7-3 7 3v6 M13 20v-6"/>',
   sql: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5 M4 12c0 4 16 4 16 0"/>',
+  java: '<path d="M4 12h13v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z M17 13h2a2 2 0 0 1 0 4h-2 M2 22h18 M9 9c-3-3 4-4 1-7 M13 9c-2-2 3-3 2-5"/>',
   default: '<path d="M3 5h18v14H3z M7 9l3 3-3 3 M12 15h5"/>'
 };
 function icon(name, x, y, size, color) {
@@ -101,7 +113,7 @@ async function fontStyle(text) {
 }
 
 const motion = `
-  text{font-family:JetBrainsMono,monospace;font-weight:400}
+  text{font-family:JetBrainsMono,monospace}
   .pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:linear;animation-delay:var(--d,0s);animation-fill-mode:both}
   .pop{transform-box:fill-box;transform-origin:center;animation-name:pop}
   .flip{transform-box:fill-box;transform-origin:center;animation-name:flip}
@@ -110,32 +122,37 @@ const motion = `
   .trace{stroke-dasharray:1;stroke-dashoffset:0;animation-name:trace}
   .sweep{animation-name:sweep;opacity:0}
   .fillbar{animation-name:reveal}
-  .streak{animation-name:streak}
-  .content{animation:cardCycle 12s linear infinite both}
-  @keyframes cardCycle{0%{opacity:0}10%,85%{opacity:1}91%,100%{opacity:0}}
-  @keyframes pop{0%{opacity:0;transform:scale(.15)}7%,84%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.15)}}
-  @keyframes flip{0%{opacity:0;transform:scaleY(.08)}8%,84%{opacity:1;transform:scaleY(1)}90%,100%{opacity:0;transform:scaleY(.08)}}
-  @keyframes drop{0%{opacity:0;transform:translateY(-16px)}7%,84%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(-8px)}}
-  @keyframes reveal{0%{opacity:0}7%,84%{opacity:1}90%,100%{opacity:0}}
-  @keyframes trace{0%{stroke-dashoffset:1}12%,84%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:1}}
+  .streak{animation-name:streak;transform-box:fill-box;transform-origin:center}
+  @keyframes pop{0%{opacity:0;transform:scale(0)}4%{opacity:1;transform:scale(1.15)}6%,88%{opacity:1;transform:scale(1)}93%,100%{opacity:0;transform:scale(0)}}
+  @keyframes flip{0%{opacity:0;transform:scaleY(0)}6%,88%{opacity:1;transform:scaleY(1)}93%,100%{opacity:0;transform:scaleY(0)}}
+  @keyframes drop{0%{opacity:0;transform:translateY(-60px)}5%{opacity:1;transform:translateY(3px)}7%,88%{opacity:1;transform:translateY(0)}93%,100%{opacity:0;transform:translateY(0)}}
+  @keyframes reveal{0%{opacity:0}5%,88%{opacity:1}93%,100%{opacity:0}}
+  @keyframes trace{0%{stroke-dashoffset:1}20%,88%{stroke-dashoffset:0}93%,100%{stroke-dashoffset:1}}
   @keyframes sweep{0%,18%{opacity:0}22%{opacity:.65}32%,100%{opacity:0}}
-  @keyframes streak{0%{opacity:0}5%,84%{opacity:1}90%,100%{opacity:0}}
+  @keyframes streak{0%{opacity:0;transform:scale(0)}3%{opacity:1;transform:scale(1.5)}6%,70%{opacity:1;transform:scale(1)}76%,100%{opacity:0;transform:scale(1)}}
   @media(prefers-reduced-motion:reduce){.content,.pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.sweep{opacity:0!important}}
+`;
+const noiseMotion = `
+  .noise{opacity:0;animation:noiseCycle 13s linear infinite both}
+  @keyframes noiseCycle{0%,14%{opacity:1}26%,92%{opacity:0}100%{opacity:1}}
+  .nameSweep{animation:nameSweep 13s linear infinite;opacity:0}
+  @keyframes nameSweep{0%,38%{transform:translateX(0);opacity:1}58%{transform:translateX(900px);opacity:1}59%,100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.noise,.nameSweep{animation:none!important;opacity:0!important}}
 `;
 const delay = seconds => ' style="--d:' + nfmt(seconds) + 's"';
 class Card {
-  constructor(w, h, theme, title) {
-    this.w = w; this.h = h; this.p = config.colors[theme]; this.title = title; this.parts = []; this.chars = '';
+  constructor(w, h, theme, title, duration = 12) {
+    this.w = w; this.h = h; this.p = config.colors[theme]; this.title = title; this.duration = duration; this.parts = []; this.chars = '';
   }
   add(s) { this.parts.push(s); }
   rect(x, y, w, h, fill, radius = 0, cls = '', d = 0, extra = '') {
     this.add('<rect x="' + nfmt(x) + '" y="' + nfmt(y) + '" width="' + nfmt(w) + '" height="' + nfmt(h) + '" rx="' + radius + '" fill="' + fill + '"' + (cls ? ' class="' + cls + '"' + delay(d) : '') + ' ' + extra + '/>');
   }
-  text(x, y, value, size = 18, color = this.p.text, cls = '', d = 0, anchor = 'start') {
+  text(x, y, value, size = 18, color = this.p.text, cls = '', d = 0, anchor = 'start', weight = 400) {
     const s = clean(value); this.chars += s;
-    this.add('<text x="' + nfmt(x) + '" y="' + nfmt(y) + '" font-size="' + size + '" fill="' + color + '" text-anchor="' + anchor + '"' + (cls ? ' class="' + cls + '"' + delay(d) : '') + '>' + escape(s) + '</text>');
+    this.add('<text x="' + nfmt(x) + '" y="' + nfmt(y) + '" font-size="' + size + '" font-weight="' + weight + '" fill="' + color + '" text-anchor="' + anchor + '"' + (cls ? ' class="' + cls + '"' + delay(d) : '') + '>' + escape(s) + '</text>');
   }
-  wrap(x, y, value, width, size, lineHeight, maxLines = 2, color = this.p.text) {
+  wrap(x, y, value, width, size, lineHeight, maxLines = 2, color = this.p.text, anchor = 'start', weight = 400, cls = '') {
     const words = clean(value).split(/\s+/); const limit = Math.max(4, Math.floor(width / (size * .61)));
     let lines = [], line = '';
     for (const word of words) {
@@ -147,19 +164,16 @@ class Card {
       lines = lines.slice(0, maxLines);
       lines[maxLines - 1] = lines[maxLines - 1].slice(0, limit - 3) + '...';
     }
-    lines.forEach((l, i) => this.text(x, y + i * lineHeight, l.length > limit ? l.slice(0, limit - 3) + '...' : l, size, color));
+    lines.forEach((l, i) => this.text(x, y + i * lineHeight, l.length > limit ? l.slice(0, limit - 3) + '...' : l, size, color, cls, i * .18, anchor, weight));
   }
   frame() {
     const p = this.p;
-    this.rect(1, 1, this.w - 2, this.h - 2, p.card, 20, '', 0, 'stroke="' + p.border + '" stroke-width="2"');
-    this.add('<defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3" height="3" rx="1" fill="' + p.border + '"/></pattern></defs>');
-    this.rect(20, 20, this.w - 40, this.h - 40, 'url(#grid)', 10);
+    this.rect(1, 1, this.w - 2, this.h - 2, p.card, 18, '', 0, 'stroke="' + p.border + '" stroke-width="2"');
     this.frameEnd = this.parts.length;
   }
   heading(label, index) {
-    this.rect(30, 29, 12, 12, this.p.squares[3], 3);
-    this.text(52, 41, label, 19);
-    this.text(this.w - 30, 41, index, 15, this.p.secondary, '', 0, 'end');
+    this.text(28, 44, label, 24, this.p.text, '', 0, 'start', 700);
+    if (index) this.text(this.w - 28, 44, index, 15, this.p.secondary, '', 0, 'end');
   }
   sampleLabel() {
     if (sample) this.text(this.w - 30, this.h - 22, 'Sample data', 13, this.p.secondary, '', 0, 'end');
@@ -168,7 +182,9 @@ class Card {
     const css = await fontStyle(this.chars);
     const frame = this.parts.slice(0, this.frameEnd).join('');
     const content = this.parts.slice(this.frameEnd).join('');
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + this.w + '" height="' + this.h + '" viewBox="0 0 ' + this.w + ' ' + this.h + '" role="img" aria-label="' + escape(this.title) + '"><title>' + escape(this.title) + '</title><style>' + css + motion + '</style>' + frame + '<g class="content">' + content + '</g></svg>\n';
+    const extraMotion = this.title.startsWith('Profile header for ') ? noiseMotion : '';
+    const timing = '.pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation-duration:' + this.duration + 's}';
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + this.w + '" height="' + this.h + '" viewBox="0 0 ' + this.w + ' ' + this.h + '" role="img" aria-label="' + escape(this.title) + '"><title>' + escape(this.title) + '</title><style>' + css + motion + timing + extraMotion + '</style>' + frame + '<g class="content">' + content + '</g></svg>\n';
   }
 }
 
@@ -193,99 +209,142 @@ const top = clamp(crop.top, 0, metadata.height - size);
 const portrait = await sharp(photoPath).extract({ left, top, width: size, height: size })
   .resize(40, 40, { fit: 'fill' }).greyscale().raw().toBuffer();
 
-function header(theme) {
-  const c = new Card(1280, 420, theme, 'Profile header for ' + config.name); const p = c.p;
-  c.frame();
-  c.rect(33, 33, 350, 350, p.border, 12);
-  for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
-    const face = ((x - 19) / 15.5) ** 2 + ((y - 20) / 21) ** 2 < 1;
-    const v = portrait[y * 40 + x];
-    const shade = clamp(Math.floor((v - 10) / 210 * 7), 0, 6);
-    const fill = face ? p.portrait[shade] : p.squares[0];
-    c.rect(40 + x * 8.4, 40 + y * 8.4, 7.15, 7.15, fill, 1.7, face ? 'pop' : '', (x + y) * .012);
+// Expand the tones in the face and sharpen the sampled grid. Sharpening after
+// sampling preserves features such as glasses at the final 40 × 40 resolution.
+const headOutline = [
+  [0, 14, 25], [4, 10, 29], [9, 8, 30], [15, 8, 30],
+  [19, 6, 32], [24, 6, 31], [29, 8, 29], [34, 11, 26], [38, 15, 22], [39, 17, 20]
+];
+function faceMask(x, y) {
+  const upper = headOutline.findIndex(point => point[0] >= y);
+  if (upper <= 0) return x >= headOutline[0][1] && x <= headOutline[0][2];
+  const a = headOutline[upper - 1], b = headOutline[upper];
+  const t = (y - a[0]) / (b[0] - a[0]);
+  return x >= a[1] + t * (b[1] - a[1]) && x <= a[2] + t * (b[2] - a[2]);
+}
+const faceValues = [];
+for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
+  if (faceMask(x, y)) faceValues.push(portrait[y * 40 + x]);
+}
+faceValues.sort((a, b) => a - b);
+const low = faceValues[Math.floor(faceValues.length * .04)];
+const high = faceValues[Math.floor(faceValues.length * .96)];
+const tones = new Float32Array(1600);
+const kernel = [1, 2, 1, 2, 4, 2, 1, 2, 1];
+for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
+  let average = 0, k = 0;
+  for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+    average += portrait[clamp(y + dy, 0, 39) * 40 + clamp(x + dx, 0, 39)] * kernel[k++] / 16;
   }
-  c.text(40, 401, 'PORTRAIT / 40 × 40', 13, p.secondary);
-  c.text(424, 50, 'PROFILE / @' + config.username, 17, p.secondary);
+  const value = portrait[y * 40 + x];
+  const sharpValue = value + 1.15 * (value - average);
+  tones[y * 40 + x] = clamp((sharpValue - low) / Math.max(1, high - low), 0, 1);
+}
+
+function header(theme) {
+  const c = new Card(1280, 420, theme, 'Profile header for ' + config.name + ', ' + config.role + ', ' + config.location, 13); const p = c.p;
+  c.frame();
+  for (let y = 0; y < 40; y++) for (let x = 0; x < 40; x++) {
+    const face = faceMask(x, y);
+    const tone = tones[y * 40 + x];
+    const v = theme === 'dark' ? Math.pow(tone, .78) : tone;
+    const shade = clamp(Math.floor(v * 7), 0, 6);
+    const fill = face ? p.portrait[shade] : p.squares[0];
+    c.rect(36 + x * 9, 30 + y * 9, 7.6, 7.6, fill, 2, face ? 'pop' : '', (x + y) * .012);
+  }
   const chars = [...clean(config.name).toUpperCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/Đ/g, 'D')].slice(0, 14);
   const cols = chars.reduce((n, ch) => n + (ch === ' ' ? 3 : 6), 0) - 1;
-  const pitch = Math.min(22, 805 / Math.max(1, cols));
-  const gx = 424, gy = 75, rows = 9, gridCols = Math.floor(810 / pitch);
-  for (let y = 0; y < rows; y++) for (let x = 0; x < gridCols; x++) {
-    const seed = parseInt(hash(x + ':' + y).slice(0, 2), 16);
-    c.rect(gx + x * pitch, gy + y * pitch, pitch - 3, pitch - 3, p.squares[seed % 5 === 0 ? 2 : seed % 3 === 0 ? 1 : 0], 3);
-  }
-  let col = 0;
+  const gridCols = Math.max(2, cols + 2);
+  const pitch = Math.min(20, 780 / gridCols);
+  const gx = 834 - gridCols * pitch / 2, gy = 70;
+  const pixels = [];
+  let col = 1;
   for (const ch of chars) {
     if (ch === ' ') { col += 3; continue; }
     const glyph = glyphs[ch] ?? glyphs[' '];
     for (let y = 0; y < 7; y++) {
       const bits = parseInt(glyph.slice(y * 2, y * 2 + 2), 16);
       for (let x = 0; x < 5; x++) if (bits & (1 << (4 - x))) {
-        const xx = gx + (col + x) * pitch, yy = gy + (y + 1) * pitch;
-        c.rect(xx, yy, pitch - 3, pitch - 3, p.squares[3], 3, 'pop', (col + x) * .035);
-        c.rect(xx + 2, yy + 2, Math.max(1, pitch - 7), Math.max(1, pitch - 7), p.portrait[6], 2, 'sweep', (col + x) * .035);
+        pixels.push([col + x, y + 1]);
       }
     }
     col += 6;
   }
-  c.wrap(424, 315, config.role, 805, 23, 29, 2);
-  c.rect(425, 365, 10, 10, p.squares[3], 2);
-  c.text(447, 376, config.location, 17, p.secondary);
+  const lit = new Set(pixels.map(([x, y]) => x + ':' + y));
+  // Keep the completed letter shapes free of bright background pixels.
+  for (let y = 0; y < 9; y++) for (let x = 0; x < gridCols; x++) {
+    if (lit.has(x + ':' + y)) continue;
+    const seed = parseInt(hash(x + ':' + y).slice(0, 2), 16);
+    const fill = p.squares[seed % 5 === 0 ? 3 : seed % 3 === 0 ? 2 : 1];
+    c.rect(gx + x * pitch, gy + y * pitch, pitch - 3, pitch - 3, fill, 3, 'noise');
+  }
+  for (const [x, y] of pixels) {
+    const xx = gx + x * pitch, yy = gy + y * pitch;
+    const letterColor = brandColor(theme, (x - 1) / Math.max(1, cols - 1));
+    c.rect(xx, yy, pitch - 3, pitch - 3, letterColor, 3, 'pop', x * .035);
+  }
+  const clip = pixels.map(([x, y]) => '<rect x="' + nfmt(gx + x * pitch) + '" y="' + nfmt(gy + y * pitch) + '" width="' + nfmt(pitch - 3) + '" height="' + nfmt(pitch - 3) + '" rx="3"/>').join('');
+  c.add('<defs><clipPath id="nameClip">' + clip + '</clipPath><linearGradient id="nameGlow"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>');
+  c.add('<g clip-path="url(#nameClip)"><rect class="nameSweep" x="' + nfmt(gx - 100) + '" y="70" width="90" height="190" fill="url(#nameGlow)"/></g>');
+  c.wrap(834, 312, config.role, 740, 25, 34, 2, p.text, 'middle', 700, 'reveal');
+  c.text(834, 386, '⌖ ' + config.location, 22, p.secondary, 'reveal', .4, 'middle');
   return c;
 }
 
 function about(theme) {
   const entries = config.about.slice(0, 8);
-  const c = new Card(1280, Math.max(200, 100 + entries.length * 49), theme, 'About as a git log'); const p = c.p;
-  c.frame(); c.heading('git log --graph', '01 / ABOUT');
-  if (entries.length > 1) c.add('<path class="trace"' + delay(.1) + ' pathLength="1" d="M51 82 V' + (82 + (entries.length - 1) * 49) + '" fill="none" stroke="' + p.squares[3] + '" stroke-width="3"/>');
+  const message = entry => (entry.kind ? entry.kind + ': ' : '') + entry.message;
+  const c = new Card(1280, Math.max(200, 100 + entries.length * 58), theme, 'About: ' + entries.map(e => message(e) + ' (' + e.date + ')').join('; ')); const p = c.p;
+  c.frame(); c.heading('$ git log --graph');
+  if (entries.length > 1) c.add('<path class="trace"' + delay(.1) + ' pathLength="1" d="M48 92 V' + (92 + (entries.length - 1) * 58) + '" fill="none" stroke="' + p.squares[3] + '" stroke-width="4"/>');
   entries.forEach((entry, i) => {
-    const y = 82 + i * 49;
-    c.rect(44, y - 7, 14, 14, p.squares[3], 3, 'pop', i * .17);
-    c.text(80, y + 6, hash(entry.message).slice(0, 7), 18, p.squares[3]);
-    const prefix = i === 0 ? '(HEAD -> main) ' : '';
-    const msg = prefix + clean(entry.message);
-    c.text(205, y + 6, msg.length > 82 ? msg.slice(0, 79) + '...' : msg, 18, p.text, 'reveal', i * .17);
-    c.text(1245, y + 6, entry.date, 16, p.secondary, '', 0, 'end');
+    const y = 92 + i * 58;
+    c.rect(40, y - 8, 16, 16, p.squares[3], 3, 'pop', i * .17);
+    c.text(80, y + 7, hash(message(entry)).slice(0, 7), 21, theme === 'light' ? p.squares[4] : p.portrait[6], 'reveal', i * .17);
+    if (i === 0) c.text(193, y + 7, '(HEAD -> main) ', 21, theme === 'light' ? p.squares[4] : p.portrait[6], 'reveal', 0);
+    const msg = clean(message(entry));
+    c.text(i === 0 ? 382 : 193, y + 7, msg.length > 62 ? msg.slice(0, 59) + '...' : msg, 21, p.text, 'reveal', i * .17);
+    c.text(1244, y + 7, entry.date, 19, p.secondary, 'reveal', i * .17, 'end');
   });
   return c;
 }
 
 function stack(theme) {
   const items = config.stack.slice(0, 16), rows = Math.max(1, Math.ceil(items.length / 8));
-  const c = new Card(1280, 76 + rows * 150 + 18, theme, 'Technology stack'); const p = c.p;
-  c.frame(); c.heading('Stack', config.stackIsDraft ? '02 / DRAFT STACK' : '02 / TECHNOLOGY');
+  const c = new Card(1280, 76 + rows * 154, theme, 'Stack: ' + items.join(', ')); const p = c.p;
+  c.frame(); c.heading('$ ls stack/', config.stackIsDraft ? 'DRAFT STACK' : null);
   items.forEach((item, i) => {
-    const x = 36 + (i % 8) * 151, y = 65 + Math.floor(i / 8) * 150;
+    const x = 30 + (i % 8) * 154, y = 68 + Math.floor(i / 8) * 154;
     c.add('<g class="flip"' + delay(i * .075) + '>');
-    c.rect(x, y, 138, 138, p.squares[0], 12, '', 0, 'stroke="' + p.border + '"');
-    c.add(icon(item, x + 48, y + 23, 42, p.squares[3]));
-    const label = clean(item); c.text(x + 69, y + 105, label.length > 12 ? label.slice(0, 11) + '…' : label, 16, p.text, '', 0, 'middle');
+    c.rect(x, y, 142, 142, p.squares[0], 14);
+    c.add(icon(item, x + 45, y + 31, 52, p.squares[3]));
+    const label = clean(item); c.text(x + 71, y + 119, label.length > 14 ? label.slice(0, 13) + '…' : label, 19, p.text, '', 0, 'middle');
     c.add('</g>');
   });
   return c;
 }
 
 function stats(theme) {
-  const c = new Card(630, 350, theme, 'GitHub activity statistics'); const p = c.p;
-  c.frame(); c.heading('Activity', '03 / STATS');
-  c.text(30, 69, 'Yearly activity / public repos', 14, p.secondary);
-  if (sample) c.text(600, 69, 'Sample data', 13, p.secondary, '', 0, 'end');
-  const entries = [['Commits', data.stats.commits], ['PRs', data.stats.prs], ['Issues', data.stats.issues], ['Stars', data.stats.stars], ['Repos', data.stats.repos]];
+  const c = new Card(630, 360, theme, 'Stats: ' + ['commits', 'prs', 'issues', 'stars', 'repos'].map(k => fmt(data.stats[k]) + ' ' + k).join(', ') + (sample ? ' (sample data)' : ''), 11); const p = c.p;
+  c.frame(); c.heading('$ git stats');
+  if (sample) c.text(602, 44, 'Sample data', 14, p.secondary, '', 0, 'end');
+  const entries = [['commits', data.stats.commits], ['PRs', data.stats.prs], ['issues', data.stats.issues], ['stars', data.stats.stars], ['repos', data.stats.repos]];
   const max = Math.max(1, ...entries.map(([, n]) => n));
   entries.forEach(([label, value], i) => {
-    const x = 40 + i * 118;
-    const count = value > 0 ? Math.max(1, Math.round(Math.log1p(value) / Math.log1p(max) * 9)) : 0;
-    c.text(x + 40, 105, fmt(value), 19, p.text, '', 0, 'middle');
-    for (let j = 0; j < count; j++) c.rect(x + 9, 283 - j * 17, 62, 13, p.squares[1 + Math.min(2, Math.floor(j / 3))], 3, 'drop', i * .09 + j * .035);
-    c.text(x + 40, 316, label, 15, p.secondary, '', 0, 'middle');
+    const center = 86 + i * 114;
+    const count = value > 0 ? Math.max(1, Math.round(Math.log1p(value) / Math.log1p(max) * 10)) : 0;
+    c.text(center, count ? 278 - (count - 1) * 19 : 296, fmt(value), 24, p.text, 'reveal', .5, 'middle', 700);
+    for (let j = 0; j < count; j++) for (let k = 0; k < 3; k++) {
+      c.rect(center - 38 + k * 26, 290 - j * 19, 23, 16, p.squares[1 + Math.min(2, Math.floor(j / 3))], 3, 'drop', i * .09 + j * .12);
+    }
+    c.text(center, 336, label, 20, p.secondary, '', 0, 'middle');
   });
   return c;
 }
 
 function languages(theme) {
-  const c = new Card(630, 350, theme, 'Language sizes'); const p = c.p;
-  c.frame(); c.heading('Languages', '04 / CODE');
+  const c = new Card(630, 360, theme, 'Language sizes' + (sample ? ' (sample data)' : '')); const p = c.p;
+  c.frame(); c.heading('$ cloc --languages');
   const list = data.languages ?? [], total = list.reduce((s, l) => s + l.bytes, 0);
   const top = list.slice(0, 5).map(l => ({ ...l }));
   if (list.length > 5) top.push({ name: 'Other', bytes: list.slice(5).reduce((s, l) => s + l.bytes, 0) });
@@ -294,22 +353,24 @@ function languages(theme) {
   let left = total ? 100 - counts.reduce((a, b) => a + b, 0) : 0;
   const order = exact.map((v, i) => [i, v - counts[i]]).sort((a, b) => b[1] - a[1]);
   for (let i = 0; i < left; i++) counts[order[i % order.length][0]]++;
+  c.title = 'Languages: ' + top.map((l, i) => l.name + ' ' + counts[i] + '%').join(', ') + (sample ? ' (sample data)' : '');
   const colors = [p.squares[3], p.squares[2], p.squares[4], p.squares[1], p.portrait[4], p.portrait[2]];
   let index = 0;
   counts.forEach((count, k) => {
     for (let j = 0; j < count; j++, index++) {
-      const x = 32 + (index % 10) * 22, y = 87 + Math.floor(index / 10) * 23;
-      c.rect(x, y, 18, 18, colors[k], 4, 'pop', index * .009);
+      const x = 28 + (index % 10) * 28, y = 66 + Math.floor(index / 10) * 28;
+      c.rect(x, y, 24, 24, colors[k], 4, 'pop', index * .009);
     }
   });
   if (!total) c.text(32, 105, 'No language data', 16, p.secondary);
   top.forEach((l, i) => {
-    const y = 105 + i * 35;
-    c.rect(282, y - 13, 13, 13, colors[i], 3);
-    const name = clean(l.name); c.text(306, y, name.length > 17 ? name.slice(0, 16) + '…' : name, 15);
-    c.text(594, y, counts[i] + '%', 15, p.secondary, '', 0, 'end');
+    const y = 92 + i * 46;
+    c.rect(330, y - 15, 16, 16, colors[i], 3, 'pop', i * .1);
+    const name = clean(l.name); c.text(360, y, name.length > 16 ? name.slice(0, 15) + '…' : name, 21);
+    c.text(602, y, counts[i] + '%', 21, p.secondary, '', 0, 'end');
   });
-  c.sampleLabel(); return c;
+  if (sample) c.text(602, 44, 'Sample data', 14, p.secondary, '', 0, 'end');
+  return c;
 }
 
 function streaks(days, end) {
@@ -336,87 +397,88 @@ function streaks(days, end) {
   return { longest, current, currentRange };
 }
 function streak(theme) {
-  const c = new Card(1280, 280, theme, 'Contribution calendar and streaks'); const p = c.p;
-  c.frame(); c.heading('Contribution calendar', '05 / STREAK');
+  const c = new Card(1280, 330, theme, 'Contribution calendar and streaks', 14); const p = c.p;
+  c.frame(); c.heading('$ git log --since="1 year ago"');
   const days = [...data.days].sort((a, b) => a.date.localeCompare(b.date));
   const { longest, current, currentRange } = streaks(days, data.to);
+  c.title = fmt(data.totalContributions) + ' contributions, current streak ' + current + ' days, longest streak ' + longest.length + ' days' + (sample ? ' (sample data)' : '');
   const marked = new Map(longest.map((d, i) => [d.date, i]));
   const start = days[0]?.date ?? data.from;
   const sunday = iso(dateAt(start, -dateAt(start, 0).getUTCDay()));
+  const displayDate = date => new Date(date + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+  const displayRange = range => range.includes(' / ') ? range.split(' / ').map(displayDate).join(' – ') : range;
   let lastMonth = '', lastLabelX = -100;
   for (const day of days) {
     const offset = Math.round((Date.parse(day.date) - Date.parse(sunday)) / 86400000);
     const week = Math.floor(offset / 7), weekday = offset % 7;
-    const x = 32 + week * 14, y = 102 + weekday * 15;
+    const x = 28 + week * 16, y = 114 + weekday * 16;
     const month = day.date.slice(0, 7);
     if (month !== lastMonth) {
       const partialFirstMonth = day.date === start && Number(day.date.slice(8)) > 20;
       if (!partialFirstMonth && week < 51 && x - lastLabelX >= 42) {
-        c.text(x, 91, new Date(day.date + 'T00:00:00Z').toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }), 12, p.secondary);
+        c.text(x, 100, new Date(day.date + 'T00:00:00Z').toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }), 17, p.secondary);
         lastLabelX = x;
       }
       lastMonth = month;
     }
     const level = ({ NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 })[day.contributionLevel] ?? (day.contributionCount ? 2 : 0);
-    c.rect(x, y, 11, 11, p.squares[level], 2);
-    if (marked.has(day.date)) c.rect(x, y, 11, 11, p.squares[3], 2, 'streak', .16 + marked.get(day.date) * .035, 'stroke="' + p.portrait[6] + '" stroke-width="1.2"');
+    c.rect(x, y, 13, 13, p.squares[level], 3, 'pop', week * .04 + weekday * .01);
+    if (marked.has(day.date)) c.rect(x, y, 13, 13, 'none', 3, 'streak', 1.8 + marked.get(day.date) * .04, 'stroke="' + (theme === 'light' ? p.squares[4] : p.portrait[6]) + '" stroke-width="2"');
   }
-  c.text(32, 240, start + '  /  ' + data.to, 14, p.secondary);
-  c.rect(811, 70, 2, 151, p.border, 1);
-  c.text(844, 91, 'Total contributions', 16, p.secondary);
-  c.text(1240, 91, fmt(data.totalContributions), 20, p.text, '', 0, 'end');
-  c.text(844, 131, 'Current streak', 16, p.secondary);
-  c.text(1240, 131, current + ' days', 20, p.text, '', 0, 'end');
-  c.text(844, 150, currentRange, 14, p.secondary);
-  c.text(844, 183, 'Longest streak', 16, p.secondary);
-  c.text(1240, 183, longest.length + ' days', 20, p.text, '', 0, 'end');
+  c.text(28, 264, 'outlined squares = longest streak', 17, p.secondary);
+  c.text(908, 78, 'total contributions', 17, p.secondary);
+  c.text(908, 110, fmt(data.totalContributions), 30, theme === 'light' ? p.squares[4] : p.portrait[6], 'reveal', .5, 'start', 700);
+  c.text(908, 132, displayDate(start) + ' – ' + displayDate(data.to), 16, p.secondary);
+  c.text(908, 160, 'current streak', 17, p.secondary);
+  c.text(908, 192, current + ' days', 30, theme === 'light' ? p.squares[4] : p.portrait[6], 'reveal', .7, 'start', 700);
+  c.text(908, 214, displayRange(currentRange), 16, p.secondary);
+  c.text(908, 242, 'longest streak', 17, p.secondary);
+  c.text(908, 274, longest.length + ' days', 30, theme === 'light' ? p.squares[4] : p.portrait[6], 'reveal', .9, 'start', 700);
   const range = longest.length ? longest[0].date + ' / ' + longest.at(-1).date : 'No active days';
-  c.text(844, 202, range, 14, p.secondary);
+  c.text(908, 296, displayRange(range), 16, p.secondary);
   c.sampleLabel(); return c;
 }
 
 function projectsHeading(theme) {
-  const c = new Card(1280, 78, theme, 'Selected projects'); const p = c.p;
-  c.frame(); c.rect(30, 30, 14, 14, p.squares[3], 3, 'pop');
-  c.text(57, 44, 'Selected projects', 22);
-  c.text(1248, 43, '06 / REPOSITORIES', 15, p.secondary, '', 0, 'end');
+  const c = new Card(1280, 90, theme, 'Projects', 10); const p = c.p;
+  c.frame(); c.text(28, 54, '$ ls projects/', 26, p.text, 'reveal', 0, 'start', 700);
   return c;
 }
 function project(theme, item, i) {
-  const c = new Card(630, 220, theme, item.name + ' project'); const p = c.p;
+  const c = new Card(630, 250, theme, item.name + ': ' + item.description, 11); const p = c.p;
   c.frame();
-  c.rect(30, 28, 30, 30, p.squares[1], 7, 'pop');
-  c.add(icon('GitHub', 37, 35, 16, p.squares[3]));
+  c.rect(28, 30, 16, 16, p.squares[3], 3, 'pop');
   const name = clean(item.name);
-  c.text(72, 50, name.length > 29 ? name.slice(0, 26) + '...' : name, 21, p.text, 'reveal', .1);
-  c.text(596, 48, '0' + (i + 1), 15, p.secondary, '', 0, 'end');
-  c.wrap(32, 93, item.description, 562, 17, 23, 2, p.secondary);
-  c.rect(32, 148, 12, 12, p.squares[3], 6, 'pop', .2);
-  c.text(53, 159, item.language || (item.url ? 'No primary language' : 'Not configured'), 14, p.secondary);
-  let x = 32;
+  c.text(56, 46, name.length > 32 ? name.slice(0, 29) + '...' : name, 26, p.text, 'reveal', .2, 'start', 700);
+  c.wrap(28, 92, item.description, 574, 20, 30, 2, p.secondary, 'start', 400, 'reveal');
+  let x = 28;
   for (const tag of (item.tags ?? []).slice(0, 3)) {
-    const label = clean(tag).slice(0, 16), w = label.length * 9 + 20;
+    const label = clean(tag).slice(0, 16), w = label.length * 10.2 + 22;
     if (x + w > 598) break;
-    c.rect(x, 178, w, 25, p.squares[0], 5, 'pop', .18 + x / 3000);
-    c.text(x + 10, 195, label, 14, p.text);
+    c.rect(x, 172, w, 30, p.squares[0], 6, 'pop', .18 + x / 3000);
+    c.text(x + 11, 193, label, 17, p.text);
     x += w + 8;
   }
+  c.rect(28, 218, 14, 14, p.squares[3], 3, 'pop', 1.9);
+  c.text(52, 231, item.language || (item.url ? 'No primary language' : 'Not configured'), 18, p.text, 'reveal', 2);
   return c;
 }
 function linkCard(theme, name, url, i) {
-  const c = new Card(300, 90, theme, name + ' link'); const p = c.p;
-  c.frame(); c.rect(18, 21, 48, 48, p.squares[0], 10, 'flip', .08 * i);
-  c.add(icon(name, 29, 32, 26, p.squares[3]));
-  c.text(79, 43, name, 19, p.text, 'reveal', .08 * i);
-  c.text(79, 63, url ? 'Open link' : 'Add link', 13, p.secondary);
+  const c = new Card(300, 88, theme, name + ' link', 10); const p = c.p;
+  c.frame(); c.rect(28, 16, 60, 56, p.squares[0], 12, 'flip', .08 * i);
+  c.add(icon(name, 40, 26, 36, p.squares[3]));
+  c.text(123, 53, name, 26, p.text, 'reveal', .55 + .08 * i, 'start', 700);
   return c;
 }
 function footer(theme) {
-  const c = new Card(1280, 112, theme, 'End of profile'); const p = c.p;
-  c.frame(); c.text(32, 48, 'git push origin main', 20);
-  for (let i = 0; i < 34; i++) c.rect(33 + i * 23, 68, 18, 13, p.squares[3], 3, 'fillbar', i * .025);
-  c.rect(907, 43, 13, 13, p.squares[3], 3, 'pop', .8);
-  c.text(935, 56, 'Everything up-to-date', 19, p.secondary);
+  const c = new Card(1280, 160, theme, 'git push origin main: Everything up-to-date', 10); const p = c.p;
+  c.frame(); c.text(28, 46, '$ git push origin main', 24, p.text, 'reveal', 0, 'start', 700);
+  for (let i = 0; i < 60; i++) {
+    const x = 28 + i * 20.5;
+    c.rect(x, 68, 16, 30, p.squares[0], 3);
+    c.rect(x, 68, 16, 30, p.squares[3], 3, 'fillbar', .6 + i * .05);
+  }
+  c.text(28, 134, 'Everything up-to-date', 22, p.secondary, 'reveal', 4);
   return c;
 }
 
@@ -432,7 +494,7 @@ function safeUrl(value, email = false) {
 const projectItems = Array.from({ length: 4 }, (_, i) => config.projects[i] ?? {
   name: 'Project ' + (i + 1), description: 'Add your project description.', tags: []
 });
-const linkNames = ['Instagram', 'GitHub', 'LinkedIn', 'Email'];
+const linkNames = ['Instagram', 'GitHub', 'Website', 'Email'];
 const specs = [
   ['header', header], ['about', about], ['stack', stack],
   ['stats', stats], ['languages', languages], ['streak', streak],
@@ -480,10 +542,10 @@ const readme = '<!-- Generated by profile/render.mjs. Edit profile/config.json. 
 await writeFile(resolve(root, 'README.md'), readme);
 const preview = '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
   '<title>GitHub profile card preview</title><style>' +
-  '*{box-sizing:border-box}body{margin:0;background:#393335;color:#fff;font:15px system-ui,sans-serif}' +
+  '*{box-sizing:border-box}body{margin:0;background:#262626;color:#fff;font:15px system-ui,sans-serif}' +
   'header{padding:20px 24px}h1{font-size:22px;margin:0 0 4px}header p{margin:0;color:#ddd}' +
   '.panels{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:20px;padding:0 12px 24px}' +
-  '.panel{width:min(896px,100%);border-radius:12px;padding:16px 32px 32px}.light{background:#fff;color:#1e0b0c}.dark{background:#0d1117;color:#fbf3ec}' +
+  '.panel{width:min(896px,100%);border-radius:12px;padding:16px 32px 32px}.light{background:#fff;color:#0a0a0a}.dark{background:#0a0a0a;color:#fafafa}' +
   '.panel h2{font-size:16px;margin:0 0 16px}.row{display:flex;justify-content:center;gap:4px;margin:0 0 16px;align-items:flex-start}' +
   '.row img,.row a{display:block}.row img{height:auto;min-width:0}.row a{width:100%;display:contents}' +
   '@media(max-width:600px){.panel{padding:12px}.row{margin-bottom:8px}}' +

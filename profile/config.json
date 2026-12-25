@@ -5,15 +5,15 @@
   "location": "Ha Noi - Viet Nam",
   "photo": {
     "path": "profile/avatar.jpg",
-    "crop": { "left": 80, "top": 240, "size": 900 }
+    "crop": { "left": 35, "top": 260, "size": 960 }
   },
   "about": [
-    { "message": "Add what you're building now", "date": "today" },
-    { "message": "Add what you're learning", "date": "this week" },
-    { "message": "Add a recent launch", "date": "last month" },
-    { "message": "Started coding", "date": "2024" }
+    { "kind": "build", "message": "Add what you're building now", "date": "today" },
+    { "kind": "learn", "message": "Add what you're learning", "date": "this week" },
+    { "kind": "ship", "message": "Add a recent launch", "date": "last month" },
+    { "kind": "init", "message": "Started coding", "date": "2024" }
   ],
-  "stack": ["Python", "TypeScript", "SQL", "Git", "Docker", "Linux"],
+  "stack": ["Python", "TypeScript", "SQL", "Git", "Docker", "Linux", "React", "Next.js", "Node.js", "Java", "JavaScript", "Flutter", "FastAPI", "MongoDB", "NestJS", "Prisma"],
   "stackIsDraft": true,
   "projects": [
     {
@@ -28,21 +28,26 @@
     { "name": "Project four", "url": null, "description": "Add your fourth project description.", "language": null, "tags": [] }
   ],
   "links": {
-    "Instagram": null,
+    "Instagram": "https://www.instagram.com/tiduofficial_/",
     "GitHub": "https://github.com/tidusocial",
-    "LinkedIn": null,
-    "Email": null
+    "Website": "https://tidusocial.com/",
+    "Email": "tidusocial@gmail.com"
+  },
+  "brand": {
+    "source": "https://tidusocial.com/",
+    "gold": ["#DBC900", "#D6B300", "#D69200"],
+    "goldLight": ["#E4D63D", "#E0C53D", "#E0AC3D"]
   },
   "colors": {
     "light": {
-      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "secondary": "#7A5E5A",
-      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
-      "portrait": ["#78080E", "#9A0B10", "#C64743", "#E1141A", "#F08A80", "#F7C6BF", "#FBE0DA"]
+      "card": "#FFFFFF", "border": "#E5E5E5", "text": "#0A0A0A", "secondary": "#737373",
+      "squares": ["#F5F5F5", "#F5E9AE", "#E6CE58", "#D6B300", "#805600"],
+      "portrait": ["#493100", "#6D4700", "#956100", "#B57900", "#D69200", "#D6B300", "#FFF0A0"]
     },
     "dark": {
-      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "secondary": "#A98F8B",
-      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
-      "portrait": ["#24100F", "#5A0D12", "#7B1015", "#9A1218", "#C51B23", "#E1141A", "#FF5A5E"]
+      "card": "#171717", "border": "#2E2E2E", "text": "#FAFAFA", "secondary": "#9C9C9C",
+      "squares": ["#262626", "#4D3D0B", "#806600", "#D6B300", "#DBC900"],
+      "portrait": ["#262626", "#4D3D0B", "#806600", "#A48000", "#D69200", "#DBC900", "#E4D63D"]
     }
   }
 }

@@ -8,7 +8,7 @@ const dir = resolve(root, 'profile/cards');
 const files = (await readdir(dir)).filter(f => f.endsWith('.svg')).sort();
 const ids = ['header', 'about', 'stack', 'stats', 'languages', 'streak', 'projects',
   'project-1', 'project-2', 'project-3', 'project-4',
-  'link-instagram', 'link-github', 'link-linkedin', 'link-email', 'footer'];
+  'link-instagram', 'link-github', 'link-website', 'link-email', 'footer'];
 const expected = ids.flatMap(id => ['light', 'dark'].map(theme => id + '-' + theme + '.svg')).sort();
 if (JSON.stringify(files) !== JSON.stringify(expected)) throw new Error('SVG file set differs from the expected cards.');
 for (const file of files) {

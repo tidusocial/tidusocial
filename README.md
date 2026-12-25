@@ -3,93 +3,93 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
-  <img src="profile/cards/header-light.svg" width="100%" alt="Profile header for Duc Vu">
+  <img src="profile/cards/header-light.svg" width="100%" alt="Profile header for Duc Vu, Full stack developer who builds cinematic portfolio sites, Ha Noi - Viet Nam">
 </picture>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
-  <img src="profile/cards/about-light.svg" width="100%" alt="About as a git log">
+  <img src="profile/cards/about-light.svg" width="100%" alt="About: build: Add what you&apos;re building now (today); learn: Add what you&apos;re learning (this week); ship: Add a recent launch (last month); init: Started coding (2024)">
 </picture>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stack-dark.svg">
-  <img src="profile/cards/stack-light.svg" width="100%" alt="Technology stack">
+  <img src="profile/cards/stack-light.svg" width="100%" alt="Stack: Python, TypeScript, SQL, Git, Docker, Linux, React, Next.js, Node.js, Java, JavaScript, Flutter, FastAPI, MongoDB, NestJS, Prisma">
 </picture>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
-  <img src="profile/cards/stats-light.svg" width="49%" alt="GitHub activity statistics">
+  <img src="profile/cards/stats-light.svg" width="49%" alt="Stats: 840 commits, 62 prs, 38 issues, 120 stars, 16 repos (sample data)">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
-  <img src="profile/cards/languages-light.svg" width="49%" alt="Language sizes">
+  <img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 46%, Python 27%, JavaScript 16%, CSS 8%, Other 3% (sample data)">
 </picture>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg">
-  <img src="profile/cards/streak-light.svg" width="100%" alt="Contribution calendar and streaks">
+  <img src="profile/cards/streak-light.svg" width="100%" alt="1,038 contributions, current streak 9 days, longest streak 21 days (sample data)">
 </picture>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg">
-  <img src="profile/cards/projects-light.svg" width="100%" alt="Selected projects">
+  <img src="profile/cards/projects-light.svg" width="100%" alt="Projects">
 </picture>
 </p>
 
 <p align="center">
 <a href="https://github.com/tidusocial/tidusocial"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-1-dark.svg">
-  <img src="profile/cards/project-1-light.svg" width="49%" alt="tidusocial project">
+  <img src="profile/cards/project-1-light.svg" width="49%" alt="tidusocial: The source for this animated GitHub profile.">
 </picture></a>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-2-dark.svg">
-  <img src="profile/cards/project-2-light.svg" width="49%" alt="Project two project">
+  <img src="profile/cards/project-2-light.svg" width="49%" alt="Project two: Add your second project description.">
 </picture>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-3-dark.svg">
-  <img src="profile/cards/project-3-light.svg" width="49%" alt="Project three project">
+  <img src="profile/cards/project-3-light.svg" width="49%" alt="Project three: Add your third project description.">
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-4-dark.svg">
-  <img src="profile/cards/project-4-light.svg" width="49%" alt="Project four project">
+  <img src="profile/cards/project-4-light.svg" width="49%" alt="Project four: Add your fourth project description.">
 </picture>
 </p>
 
 <p align="center">
-<picture>
+<a href="https://www.instagram.com/tiduofficial_/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg">
   <img src="profile/cards/link-instagram-light.svg" width="23%" alt="Instagram link">
-</picture>
+</picture></a>
 <a href="https://github.com/tidusocial"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-github-dark.svg">
   <img src="profile/cards/link-github-light.svg" width="23%" alt="GitHub link">
 </picture></a>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-linkedin-dark.svg">
-  <img src="profile/cards/link-linkedin-light.svg" width="23%" alt="LinkedIn link">
-</picture>
-<picture>
+<a href="https://tidusocial.com/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-website-dark.svg">
+  <img src="profile/cards/link-website-light.svg" width="23%" alt="Website link">
+</picture></a>
+<a href="mailto:tidusocial@gmail.com"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg">
   <img src="profile/cards/link-email-light.svg" width="23%" alt="Email link">
-</picture>
+</picture></a>
 </p>
 
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
-  <img src="profile/cards/footer-light.svg" width="100%" alt="End of profile">
+  <img src="profile/cards/footer-light.svg" width="100%" alt="git push origin main: Everything up-to-date">
 </picture>
 </p>

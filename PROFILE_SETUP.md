@@ -2,6 +2,8 @@
 
 Edit `profile/config.json` to update the profile. The role uses the example from the request, and the stack is marked as a draft. Replace the About prompts, project placeholders and missing social URLs with your details. Set `stackIsDraft` to `false` when your stack is ready.
 
+The brand gold stops come from the homepage's `--b1`, `--b2` and `--b3` variables. The card backgrounds and text follow its neutral light and dark theme tokens. Additional shades provide contrast for the portrait and square grids.
+
 The supplied portrait lives at `profile/avatar.jpg`. To replace it, update `photo.path` and the square crop in image pixels. The crop should frame the face. The renderer samples it into a 40 × 40 grid.
 
 Project and social cards become links when their URLs are configured. The email value can be an address or a `mailto:` URL. Use HTTPS for other links.
