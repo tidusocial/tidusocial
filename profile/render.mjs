@@ -345,10 +345,11 @@ function stats(theme) {
 function languages(theme) {
   const c = new Card(630, 360, theme, 'Language sizes' + (sample ? ' (sample data)' : '')); const p = c.p;
   c.frame(); c.heading('$ cloc --languages');
-  const list = data.languages ?? [], total = list.reduce((s, l) => s + l.bytes, 0);
+  const list = (data.languages ?? []).map(l => ({ ...l, weight: l.bytes ?? l.share ?? 0 }));
+  const total = list.reduce((s, l) => s + l.weight, 0);
   const top = list.slice(0, 5).map(l => ({ ...l }));
-  if (list.length > 5) top.push({ name: 'Other', bytes: list.slice(5).reduce((s, l) => s + l.bytes, 0) });
-  const exact = top.map(l => total ? l.bytes / total * 100 : 0);
+  if (list.length > 5) top.push({ name: 'Other', weight: list.slice(5).reduce((s, l) => s + l.weight, 0) });
+  const exact = top.map(l => total ? l.weight / total * 100 : 0);
   const counts = exact.map(Math.floor);
   let left = total ? 100 - counts.reduce((a, b) => a + b, 0) : 0;
   const order = exact.map((v, i) => [i, v - counts[i]]).sort((a, b) => b[1] - a[1]);
@@ -374,10 +375,12 @@ function languages(theme) {
 }
 
 function streaks(days, end) {
+  const isActive = day => day && (day.contributionCount != null
+    ? day.contributionCount > 0 : !!day.contributionLevel && day.contributionLevel !== 'NONE');
   const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
   let longest = [], run = [], previous = null;
   for (const day of sorted) {
-    if (day.contributionCount > 0) {
+    if (isActive(day)) {
       if (previous && iso(dateAt(previous, 1)) !== day.date) run = [];
       run.push(day);
       if (run.length > longest.length) longest = [...run];
@@ -386,10 +389,10 @@ function streaks(days, end) {
   }
   let current = 0;
   let cursor = end;
-  const lookup = new Map(sorted.map(d => [d.date, d.contributionCount]));
+  const lookup = new Map(sorted.map(d => [d.date, isActive(d)]));
   if (!lookup.get(cursor)) cursor = iso(dateAt(cursor, -1));
   const currentEnd = cursor;
-  while (lookup.get(cursor) > 0) {
+  while (lookup.get(cursor)) {
     current++;
     cursor = iso(dateAt(cursor, -1));
   }
