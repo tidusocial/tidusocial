@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="90" viewBox="0 0 300 90" role="img" aria-label="Email link"><title>Email link</title><style>@font-face{font-family:JetBrainsMono;src:url(data:font/woff2;base64,d09GMgABAAAAAAR4AA8AAAAACPAAAAQhAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbHhxaBmA/U1RBVF4AZBEICoVwhGALHgABNgIkAzgEIAWEPgcgGzkHyJ6DceNcIjQR0Vt2KOXzy5dMBjWUePj//T3/c+1zLvcTnMBkZ0XxtgeG9NoLiRhdzsrwx4FdNnsX7ublwx6oQN6TA5ZfUqxjtZ/qO/Y/gD/7lNJU9fm/d/rubyyhNS2gTxl2ooVj2bIxKQrXBsqgE81FbY3CPAvDD5blvel8JGQdUoeDGGMTE7HYWQwSaAMIIQshgNMCTX1QIPOzCyshRQn//w+KdIp0pMX4TqIzCmsRq8oLcEB/mEJHbuyMucKQEu4qBXVxVRLqFWVahxwylE6S1gFYODi2gDJmAyQa2DiMXDAXwH0DRIs//42w/7wQDwDk4vw4aVh6hwEShVCX0AUZQ5D2+vydCLBtFxFG1gnDbJWkEFJ0AAgUSFHGeZBuA6mdG1sA4iFIKIIdIcxKsAzoYD0yBnDIQnALiP6vI6H3mk/eu+KSc84X+H4h/ld70A70AdriHdEWPYAuACQhSf8rSCSIm9Qbbfrm7u2abduP6JaWt2JNaDVa2YBVXxnbemwExypttQEk3W71yTGkNY7laA2hJ0co6OvX+dQopGY0ux8bqd47jkTz5AAce0pYLGifZI3KaxCsVDmjfa2xe0lw7CU2IsUKbVOWKznltVhtHVqNQtviH4sSKY+9z5SWe7SGY8KT8ohqMjWL1oPmyXt2i2XGGbc/bmVIO/Z8iNbHfOq9Y7cnvZ/sezfZIPs8e/RxrHmlW/i/YTWFgs/yj/vdNQVL/DI+eWE5/G7UuGoLi1w1VXd0qh96hYOfXp+S3VFR0xIhKvtrA+tWpzdmabPtZTZl8S2JQiRdgdxY4Y40X25xRSoyy/Ksmzcjhy7VT9UHNm62leVyivS2LOsJK6rqDY4M+wn7w0LViq+7X5EwcgO0vKs/Gby45HuVeIseuPgr9F3PhBwOL0v287VNNmY1/rAc0oeVpG8clyaOGqfIsF4X8qQcoVpfZL9ScZX5nbJrhXkt9yprhUJ5Vr8SNg2rD2xiO4qysyoIT217vd+0qtXbM+zNIDrOKKPSyhmMchq1DEjDJKGqbXsaWoHVII0uGnJIIE0rj85nS1vWmb+nkIvP8P7ZpWD3d0++/DYQpXXkJVQlEHw9b1qn8E/vAghOtUvroJ6ghBsOuiq0gIZ0NH4S4INAOxfUXVaN3K+QkJ1UiLKB235d8tDHjDxp55G8MN0ReWkMr7yil0JZ1ShMvaCNbg1lhC/ajzjNf6oDFCvERBCi8nQihAW41PAI8PHrlM+jU7p2hICoDkViomIkynn4dAkjtKvm0a5DQEwUTklKSUHh9+AbDV7o6CGTfOlM0oubyhPzM8TE9WlfMYNTkp8BXGUHTxVvDpRql0yQh8sbcOiSjF9Mu8nBj5zWKa6DkYyMT0B9XRcnKZeYCFlCp7J1IwJkbN7/HkogAA==) format("woff2");font-style:normal;font-weight:400;unicode-range:U+20,U+41,U+45,U+61,U+64,U+69,U+6b,U+6c,U+6d,U+6e}
+
+  text{font-family:JetBrainsMono,monospace;font-weight:400}
+  .pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:linear;animation-delay:var(--d,0s);animation-fill-mode:both}
+  .pop{transform-box:fill-box;transform-origin:center;animation-name:pop}
+  .flip{transform-box:fill-box;transform-origin:center;animation-name:flip}
+  .drop{animation-name:drop}
+  .reveal{animation-name:reveal}
+  .trace{stroke-dasharray:1;stroke-dashoffset:0;animation-name:trace}
+  .sweep{animation-name:sweep;opacity:0}
+  .fillbar{animation-name:reveal}
+  .streak{animation-name:streak}
+  .content{animation:cardCycle 12s linear infinite both}
+  @keyframes cardCycle{0%{opacity:0}10%,85%{opacity:1}91%,100%{opacity:0}}
+  @keyframes pop{0%{opacity:0;transform:scale(.15)}7%,84%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.15)}}
+  @keyframes flip{0%{opacity:0;transform:scaleY(.08)}8%,84%{opacity:1;transform:scaleY(1)}90%,100%{opacity:0;transform:scaleY(.08)}}
+  @keyframes drop{0%{opacity:0;transform:translateY(-16px)}7%,84%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes reveal{0%{opacity:0}7%,84%{opacity:1}90%,100%{opacity:0}}
+  @keyframes trace{0%{stroke-dashoffset:1}12%,84%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:1}}
+  @keyframes sweep{0%,18%{opacity:0}22%{opacity:.65}32%,100%{opacity:0}}
+  @keyframes streak{0%{opacity:0}5%,84%{opacity:1}90%,100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.content,.pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.sweep{opacity:0!important}}
+</style><rect x="1" y="1" width="298" height="88" rx="20" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3" height="3" rx="1" fill="#EAD3CC"/></pattern></defs><rect x="20" y="20" width="260" height="50" rx="10" fill="url(#grid)" /><g class="content"><rect x="18" y="21" width="48" height="48" rx="10" fill="#F1E2DD" class="flip" style="--d:0.24s" /><g transform="translate(29 32) scale(1.0833333333333333)"><g fill="none" stroke="#E1141A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></g></g><text x="79" y="43" font-size="19" fill="#1E0B0C" text-anchor="start" class="reveal" style="--d:0.24s">Email</text><text x="79" y="63" font-size="13" fill="#7A5E5A" text-anchor="start">Add link</text></g></svg>

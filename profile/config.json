@@ -1,0 +1,48 @@
+{
+  "username": "tidusocial",
+  "name": "Duc Vu",
+  "role": "Full stack developer who builds cinematic portfolio sites",
+  "location": "Ha Noi - Viet Nam",
+  "photo": {
+    "path": "profile/avatar.jpg",
+    "crop": { "left": 80, "top": 240, "size": 900 }
+  },
+  "about": [
+    { "message": "Add what you're building now", "date": "today" },
+    { "message": "Add what you're learning", "date": "this week" },
+    { "message": "Add a recent launch", "date": "last month" },
+    { "message": "Started coding", "date": "2024" }
+  ],
+  "stack": ["Python", "TypeScript", "SQL", "Git", "Docker", "Linux"],
+  "stackIsDraft": true,
+  "projects": [
+    {
+      "name": "tidusocial",
+      "url": "https://github.com/tidusocial/tidusocial",
+      "description": "The source for this animated GitHub profile.",
+      "language": null,
+      "tags": ["GitHub", "Profile"]
+    },
+    { "name": "Project two", "url": null, "description": "Add your second project description.", "language": null, "tags": [] },
+    { "name": "Project three", "url": null, "description": "Add your third project description.", "language": null, "tags": [] },
+    { "name": "Project four", "url": null, "description": "Add your fourth project description.", "language": null, "tags": [] }
+  ],
+  "links": {
+    "Instagram": null,
+    "GitHub": "https://github.com/tidusocial",
+    "LinkedIn": null,
+    "Email": null
+  },
+  "colors": {
+    "light": {
+      "card": "#FBF3EC", "border": "#EAD3CC", "text": "#1E0B0C", "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#78080E", "#9A0B10", "#C64743", "#E1141A", "#F08A80", "#F7C6BF", "#FBE0DA"]
+    },
+    "dark": {
+      "card": "#140A0B", "border": "#2E1A1C", "text": "#FBF3EC", "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#24100F", "#5A0D12", "#7B1015", "#9A1218", "#C51B23", "#E1141A", "#FF5A5E"]
+    }
+  }
+}

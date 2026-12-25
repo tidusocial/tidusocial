@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="90" viewBox="0 0 300 90" role="img" aria-label="LinkedIn link"><title>LinkedIn link</title><style>@font-face{font-family:JetBrainsMono;src:url(data:font/woff2;base64,d09GMgABAAAAAARUAA8AAAAACKAAAAP7AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGigbHhxaBmA/U1RBVF4AbBEICoUYhBULHgABNgIkAzgEIAWEPgcgG/YGUZROzinIvizgDanR74AhplAswBTukdPl8FgTq6qCVWz6PVuMDYxlFw//v5be92eWBjclZIWgEG3txka1FabGRJaPjzCtJSHr1uDt7OflvHuf3hzEkJv4uDE+XNGVUYpFY/RgJ6La7U+YWuRZmFCAgcFfA/zns9eTvTahpxOizbhJUIWr6vwCGHlrCe7WP7ic/j19QPlaIm3iMJybxlg2hwWUwaQ29dTWDBPdXGPtTgzkr3WGQAUIoRRCwC1a+AtLLBFnZBozCuUwDjBC3uMU3nbmcJkYJiKus2oGxQ/TuqI4XsXdERTub8pT6JO7kpiUp9tkBzqkKR4GnEu3IO6gpQRAYsCTDHPPLsA3MN6MPw3M16s6Rnz850Bax3sVrNARQl/CHBnWSG/9gQwBzy8XIZOEdebpyoQUQ0AgQ4o83kH6BFJ9Y9wB4kdAQrazIdLzc7fBLEOZZIWTlDS8giJiCbTBg4bntO50tcsd7kAHQ6kE3DLEOCaBBixBjWnwD7AAcwBJCEkaBwEEgbhgf1B150+cS1F1O6+YvkuPUFbKPERbj2rmHgxNyk4RtSIv5ViZX+f+EyGTS28e1EwrofMiis1rWTcvIZOiNjUwejpBQeU0+BSomg305lxEPzGErXW5Dskcddp0Vipv0XYHZaVQK3lnOB+Rlh7lhrNSvCKbrIUB3stN7mijPYcY3Wi5+ctu3FDj3bfBBOGEK/bh/xTL/Pm0+p9WkN3bsZddxy+L9CsbVCzoItYTHT0y5o6aJEblwPTpZOVh5yvBqdMHjYpybdegdGDfAGHs6haKBfsEpagtEo63to0OVkhtI+OtwsSIgLO2ix9G0t/2y6PwMoZKUblQIB3oF0qFC/JgYe93ls11lcXYK/tDhz75r+RtUfDQr/AtaZKXV0obP19lpw2WWJlLLIYrnMFpZUKtTGrivPaUM9D7paNLIBaMonYD37hgIcvnswsXGDUBbx166KpbXjACNxji5pyifQJpX2655n7L2KS+34U52b/Az0cnP9j91YMfX2p59pxPQVcCwcexptsjWC8aAsLTNm0bnCG0QBDS/CwwBgth+J6A3yBovEffNLp74ssklKaQiXyAT/hfUsMSv6hJY4aaOeIDNbfFE2rHIucpXZus4goq86i5xgy1VSn+qSEKXBUXxYlRyuBEBLnZeAX5BWSoeGWIpHCCYtK04mLi6l3l5ZcVwUmx8kpJC4qLYeyyzS477VxvYTgPpnXFCB12lkiv09trvZ/YLBaXsEzqjWnGLjtC5wrXW+Dt487Oy1JpOsTLvfZRnZSVERCXksbY4JmMjIS0Httt91RQRkCWS4OH4qIaTxi08b3hahlPtvHWggAAAA==) format("woff2");font-style:normal;font-weight:400;unicode-range:U+20,U+41,U+49,U+4c,U+64,U+65,U+69,U+6b,U+6c,U+6e}
+
+  text{font-family:JetBrainsMono,monospace;font-weight:400}
+  .pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation-duration:12s;animation-iteration-count:infinite;animation-timing-function:linear;animation-delay:var(--d,0s);animation-fill-mode:both}
+  .pop{transform-box:fill-box;transform-origin:center;animation-name:pop}
+  .flip{transform-box:fill-box;transform-origin:center;animation-name:flip}
+  .drop{animation-name:drop}
+  .reveal{animation-name:reveal}
+  .trace{stroke-dasharray:1;stroke-dashoffset:0;animation-name:trace}
+  .sweep{animation-name:sweep;opacity:0}
+  .fillbar{animation-name:reveal}
+  .streak{animation-name:streak}
+  .content{animation:cardCycle 12s linear infinite both}
+  @keyframes cardCycle{0%{opacity:0}10%,85%{opacity:1}91%,100%{opacity:0}}
+  @keyframes pop{0%{opacity:0;transform:scale(.15)}7%,84%{opacity:1;transform:scale(1)}90%,100%{opacity:0;transform:scale(.15)}}
+  @keyframes flip{0%{opacity:0;transform:scaleY(.08)}8%,84%{opacity:1;transform:scaleY(1)}90%,100%{opacity:0;transform:scaleY(.08)}}
+  @keyframes drop{0%{opacity:0;transform:translateY(-16px)}7%,84%{opacity:1;transform:translateY(0)}90%,100%{opacity:0;transform:translateY(-8px)}}
+  @keyframes reveal{0%{opacity:0}7%,84%{opacity:1}90%,100%{opacity:0}}
+  @keyframes trace{0%{stroke-dashoffset:1}12%,84%{stroke-dashoffset:0}90%,100%{stroke-dashoffset:1}}
+  @keyframes sweep{0%,18%{opacity:0}22%{opacity:.65}32%,100%{opacity:0}}
+  @keyframes streak{0%{opacity:0}5%,84%{opacity:1}90%,100%{opacity:0}}
+  @media(prefers-reduced-motion:reduce){.content,.pop,.flip,.drop,.reveal,.trace,.sweep,.fillbar,.streak{animation:none!important;transform:none!important;opacity:1!important;stroke-dashoffset:0!important}.sweep{opacity:0!important}}
+</style><rect x="1" y="1" width="298" height="88" rx="20" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="2"/><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><rect x="2" y="2" width="3" height="3" rx="1" fill="#EAD3CC"/></pattern></defs><rect x="20" y="20" width="260" height="50" rx="10" fill="url(#grid)" /><g class="content"><rect x="18" y="21" width="48" height="48" rx="10" fill="#F1E2DD" class="flip" style="--d:0.16s" /><g transform="translate(29 32) scale(1.0833333333333333)"><g fill="none" stroke="#E1141A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v11 M4 4v2 M9 20V9h4v2c1-3 7-3 7 3v6 M13 20v-6"/></g></g><text x="79" y="43" font-size="19" fill="#1E0B0C" text-anchor="start" class="reveal" style="--d:0.16s">LinkedIn</text><text x="79" y="63" font-size="13" fill="#7A5E5A" text-anchor="start">Add link</text></g></svg>

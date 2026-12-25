@@ -1,0 +1,31 @@
+{
+  "name": "tidusocial",
+  "version": "1.0.0",
+  "description": "Animated square-grid GitHub profile cards",
+  "scripts": {
+    "fetch": "node profile/fetch.mjs",
+    "render": "node profile/render.mjs",
+    "preview": "node profile/preview.mjs",
+    "check": "node profile/validate.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tidusocial/tidusocial.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/tidusocial/tidusocial/issues"
+  },
+  "homepage": "https://github.com/tidusocial/tidusocial#readme",
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "sharp": "0.35.6",
+    "simple-icons": "16.41.0",
+    "subset-font": "2.10.0"
+  },
+  "private": true,
+  "devDependencies": {
+    "@xmldom/xmldom": "0.9.12"
+  }
+}
