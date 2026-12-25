@@ -1,16 +1,15 @@
-## Hi there 👋
+# Xin chào, mình là [Tên của bạn] 👋
 
-<!--
-**tidusocial/tidusocial** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+Mình là [vị trí/học vấn, ví dụ: sinh viên CNTT / Backend Developer] quan tâm đến [lĩnh vực chính].
 
-Here are some ideas to get you started:
+## Kỹ năng & Công cụ
+- Ngôn ngữ: Python, TypeScript, SQL
+- Công cụ: Git, Docker, Linux
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+## Dự án nổi bật
+- **[Tên dự án 1](link)** — Mô tả ngắn gọn vấn đề giải quyết hoặc kết quả.
+- **[Tên dự án 2](link)** — Mô tả ngắn gọn.
+
+## Liên hệ
+- Email: ten@example.com
+- LinkedIn: https://linkedin.com
