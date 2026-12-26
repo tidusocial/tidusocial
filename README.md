@@ -28,7 +28,7 @@
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
-  <img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 89%, HTML 11%">
+  <img src="profile/cards/languages-light.svg" width="49%" alt="Languages: JavaScript 88%, HTML 12%">
 </picture>
 </p>
 
